@@ -1,0 +1,78 @@
+Reviewer 10 of ICSTCC 2025 submission 156
+
+Comments to the author
+======================
+
+The paper "Design of Computed Torque Control with Regional
+Pole Placement for Two Link Robotic Manipulator" shows a
+gain tuning technique for a computed torque controller
+(CTC) by solving a set of linear matrix inequalities (LMI).
+Due to the feedback-linearizing nature of the computed
+torque controller, the presented approach can be understood
+as regional pole placement (RPP). After a detailed
+derivation of the computed torque control law, the pole
+placement approach is explained, and a simulation of a
+2-dof robotic manipulator is performed to illustrate the
+performance.
+
+The work is mostly well written and understandable. The
+shown authors keep it short and concise, which is very
+welcome. 
+
+However, especially the very detailed derivation of the
+state space model (from A. State-space representation to
+(7)) are basically refactoring of knowledge that you can
+find in any textbook on robotics, and should thus be
+significantly shortened in my opinion. In fact, Z equals S,
+so applying (8) directly on (2) is what you mostly find in
+the literature (see eg. Murray: A Mathematical Introduction
+to Robotic Manipulation or similar standard works). 
+
+On the other hand, I would like to read a bit more
+information about the regional pole placement approach:
+-> What motivated you to chose the LMIs instead of other
+pole placement techniques? 
+-> The given references are in wind turbine control and
+glucose regulation, what makes them particularly suited for
+robot control? Mabye recapitulate the theoretical
+background a little bit more?
+-> With which mathematical and computational methods did
+you solve the LMIs? Is it possible to solve them in real
+time for robots with more dof?
+
+Overall, I find it quite hard to assess the contribution of
+this work. After all, it is about a (known) pole placement
+method for linear (-ized) equations of motion. Simulations
+of the convergence of the resulting linear error dynamics
+with differently placed poles seem a bit academic to me. 
+Thus, I would suggest adding experiments with a real robot,
+or at least more informative simulation results. One
+possibility to think of is for example comparing the
+performance of your approach with a passivity-based
+controller such as a PD+ or a Slotine-Li controller.
+Especially on real hardware, it is definitely interesting
+to see the physical effects of the inertia-shaping CTC
+compared to the inertia-preserving control approaches, when
+it comes to unmodeled dynamics and friction. 
+
+For the author's convenience, I added some minor
+corrections which I found while reading through the paper:
+- it must be "clearance" instead of clearence
+(Introduction)
+- there are some more minor text issues (empty space before
+interpunctation, etc) in the introduction. 
+- in (8), there is a parameter mu_d, which must be chosen
+as dot{z}_2^d in order to get the closed-loop dynamics (9).
+Please mention this step inbetween. 
+- in the detailed description of f(S) after (3), the T
+should be removed. Also, the equation does not fit into the
+column. Maybe a line break will improve readability?
+- introducing the LMI conditions (11), (12), (13) via
+bullet points would help the reader
+- in IV. Numerical Results, please use present tense in the
+introducing section (e.g. First, we discuss the variation
+[...])
+- please spend some time in optimizing the quality of your
+plots. The axis labels and legends are very small and hard
+to read, and some plots look distorted. This will improve
+the overall impression that your work makes on the reader. 

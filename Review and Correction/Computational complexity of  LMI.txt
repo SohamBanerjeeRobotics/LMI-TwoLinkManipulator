@@ -1,0 +1,12 @@
+Computational complexity of  LMI: 
+Solving Linear Matrix Inequalities (LMIs) involves semidefinite programming (SDP), typically handled via interior-point methods. The worst-case computational complexity (time complexity) for these methods scales as approximately O(n^(6)) for dense SDPs, where n denotes the matrix dimension or the number of decision variables (Reference : L. VanDenburgh and S. Boyd, “Semidefinite Programming,” SIAM Review, vol. 38, no. 1, pp. 49–95, 1996.). The space complexity in the worst case is found to be in the order of n^4 (ref: Efficient Algorithm for Large-and-Sparse LMI Feasibility Problems by Richard Y. Zhang and Javad Lavaei). In robotic systems increasing the number of degrees of freedom enlarges the state-space dimension, thereby increasing the size of the associated LMI constraints. This leads to a significant rise in computation time and memory requirements and, thus solving such LMIs in real time becomes nearly infeasible. As a result LMI-based controllers are typically designed offline, which is practical even for a complex system with a higher degree of freedom.
+
+
+
+
+
+
+
+The LMIs for regional pole placement were formulated using MATLAB and solved using the YALMIP toolbox with the SeDuMi solver (version 1.3). YALMIP serves as the parser and interface for formulating the convex optimization problem, while SeDuMi handles the underlying semidefinite programming (SDP). The computations were performed on a 64-bit Windows platform.
+
+Generally LMIs are computed beforehand to find out the gains. Then those gains are directly used in the controller to have the desired performance. This way of using LMIs to compute gain values is an offline method and obviously, are not limited to a certain degree of freedom of the robotic structure. 

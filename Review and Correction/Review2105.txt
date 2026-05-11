@@ -1,0 +1,26 @@
+Reviewer 11 of ICSTCC 2025 submission 156
+
+Comments to the author
+======================
+
+This paper proposes a novel computed torque control method
+based on regional pole placement for position control of a
+two-link rigid-body robotic manipulator. The aim is to
+address the challenge of parametric uncertainty and
+modeling inaccuracy, which can limit the performance of
+conventional controllers. The new method enables the
+numerical computation of controller gains by placing
+closed-loop eigenvalues within a convex set during the
+design of the control law for the original nonlinear
+system. The robotic manipulator is modeled as a two-link
+rigid body. This model overlooks crucial factors, including
+joint friction, backlash, actuator dynamics, and sensor
+noise, which can substantially impact the control system's
+performance in practice. While the paper mentions that the
+controller gains can be easily computed by solving LMIs, it
+does not provide a detailed analysis of the computational
+complexity of the proposed approach, especially for more
+complex robotic systems with a larger number of degrees of
+freedom. The paper mentions that other robust control
+techniques exist but does not provide a detailed comparison
+of the proposed CTC with RPP against these alternatives.
